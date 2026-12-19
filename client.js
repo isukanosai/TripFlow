@@ -1,9 +1,9 @@
+import {additionalPlaces} from './geo'
 import {photo,imageUrl} from './photos'
 import {loadYandex,yandexMap,widget} from './yandex'
 import {checkout} from './checkout'
 import {journey} from './journey'
 import {catalog} from './catalog'
-import {useStreetMap} from './maps'
 import {estimate,insertPoint,conflict} from './plan'
 const cities = {
  'Москва':[55.751244,37.618423], 'Санкт-Петербург':[59.9386,30.3141], 'Казань':[55.7961,49.1064], 'Сочи':[43.5855,39.7231], 'Нижний Новгород':[56.2965,43.9361], 'Екатеринбург':[56.8389,60.6057], 'Калининград':[54.7104,20.4522], 'Новосибирск':[55.0084,82.9357], 'Владивосток':[43.1155,131.8855], 'Ярославль':[57.6261,39.8845], 'Самара':[53.1959,50.1002], 'Петрозаводск':[61.7891,34.3596], 'Иркутск':[52.2869,104.3050], 'Великий Новгород':[58.5215,31.2755]
@@ -64,6 +64,7 @@ async function restore() {
   city=state.city;
   route=state.route.map(p=>p.id);
   saved=state.saved.map(p=>p.id);
+  if(!cities[city]){const anchor=[...state.route,...state.saved].find(p=>p.city===city);if(anchor)cities[city]=[anchor.lat,anchor.lon]}
   if(!pending) lastBody=stateBody();
 }
 function saveStatus(label){
@@ -103,7 +104,7 @@ function cost(items) {
 }
 
 function cityList(){const s=$('#citySelect');s.innerHTML=[...new Set([...Object.keys(cities),city])].map(c=>`<option ${c===city?'selected':''}>${esc(c)}</option>`).join('');$('#mapCityTitle').textContent=city}
-async function loadCityPlaces(name){const label=$('#resultsLabel');$('#discover').disabled=true;label.textContent='Ищем места поблизости…';try{const r=await fetch('/api/places?city='+encodeURIComponent(name));if(!r.ok)throw new Error((await r.json()).detail||'Не удалось найти места');const data=await r.json();if(city!==name||name in Object.prototype)return;cities[name]=[data.center.lat,data.center.lon];const existing=places.filter(p=>p.city===name);const names=new Set(existing.map(p=>p.name.toLocaleLowerCase('ru')));const fresh=data.items.filter(p=>!names.has(p.name.toLocaleLowerCase('ru')));fresh.forEach(p=>{if(!places.some(x=>x.id===p.id))places.push(p)});cityList();renderResults();renderRoute();if(map){map.setCenter(cities[name],12);renderMapMarkers()}toast(fresh.length?`Добавлено мест: ${fresh.length}`:"Вы уже видите все найденные места")}catch(e){if(city===name){renderResults();toast(e.message.includes('город')?e.message:'Поиск недоступен. Выберите город из списка')}}finally{$('#discover').disabled=false}}
+async function loadCityPlaces(name){const label=$('#resultsLabel');$('#discover').disabled=true;label.textContent='Ищем места поблизости…';try{const data=await additionalPlaces(name,cities[name]);if(city!==name||name in Object.prototype)return;cities[name]=[data.center.lat,data.center.lon];const existing=places.filter(p=>p.city===name);const names=new Set(existing.map(p=>p.name.toLocaleLowerCase('ru')));const fresh=data.items.filter(p=>!names.has(p.name.toLocaleLowerCase('ru')));fresh.forEach(p=>{if(!places.some(x=>x.id===p.id))places.push(p)});cityList();renderResults();renderRoute();if(map){map.setCenter(cities[name],12);renderMapMarkers()}toast(fresh.length?`Добавлено мест: ${fresh.length}`:"Вы уже видите все найденные места")}catch(e){if(city===name){renderResults();toast(e.message.includes('город')?e.message:'Поиск недоступен. Выберите город из списка')}}finally{$('#discover').disabled=false}}
 function visiblePlaces(){let q=$('#searchInput').value.toLowerCase(),a=places.filter(p=>p.city===city&&(filter==='all'||p.type===filter)&&(!q||(p.name+' '+p.subtitle+' '+p.tag).toLowerCase().includes(q)));if($('#accessibleOnly').checked)a=a.filter(p=>!/^(no|limited|unknown|не указано)$|уточн|часть|зависит|недоступ/i.test(p.access));if($('#budgetOnly').checked)a=a.filter(p=>p.price!=null&&p.price<=5000);if($('#sortSelect').value==='price')a.sort((x,y)=>(x.price??Infinity)-(y.price??Infinity));if($('#sortSelect').value==='rating')a.sort((x,y)=>y.rating-x.rating);return a}
 function renderResults(){
  const items=visiblePlaces()
@@ -114,7 +115,7 @@ function addRoute(id){if(!places.some(p=>p.id===id))return;if(route.includes(id)
 function removeRoute(id){route=route.filter(x=>x!==id);persist();renderRoute();renderMapMarkers()}
 const allPoints=()=>route.map(id=>places.find(p=>p.id===id)).filter(Boolean)
 const localPoints=()=>allPoints().filter(p=>p.city===city)
-const {travel,path,transfer,warning,updateTime,build}=journey({$,localPoints,renderMapMarkers,toast,getMap:()=>map})
+const {travel,path,widgetRoute,transfer,warning,updateTime,build}=journey({$,localPoints,renderMapMarkers,toast,getMap:()=>map})
 
 
 
@@ -153,34 +154,45 @@ function modal(html){const root=$('#modalRoot');root.innerHTML=`<div class="moda
 function closeModal(){$('#modalRoot').innerHTML=''}
 function toggleSaved(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();toast(saved.includes(id)?'Добавлено в избранное':'Удалено из избранного')}
 let sdk, loading=0
-async function initMap(preferred='yandex'){
+async function initMap(){
  const token=++loading
- $('#provider').disabled=true
  const target=$('#mapCanvas')
  const center=()=>cities[city]||cities['Москва']
+ function unavailable(){
+   if(token!==loading)return
+   if(map){map.destroy();map=null}
+   target.replaceChildren()
+   const message=document.createElement('div')
+   message.className='tf-map-retry'
+   const label=document.createElement('p')
+   label.textContent='Не удалось загрузить Яндекс Карты. Проверьте подключение к интернету.'
+   const button=document.createElement('button')
+   button.className='btn-primary'
+   button.textContent='Повторить загрузку'
+   button.onclick=initMap
+   message.append(label,button);target.append(message)
+   $('#mapLoading')?.remove()
+   $('#mapCredit').textContent='Яндекс Карты'
+   $('.map-hint').textContent='Можно продолжать подбор мест в каталоге'
+ }
  function install(provider){
    if(token!==loading)return
    if(map){map.destroy();map=null}
    target.replaceChildren()
-   if(provider==='yandex')map=yandexMap(sdk,center(),showDetails)
-   else if(provider==='widget')map=widget(center())
-   else map=useStreetMap(center(),showDetails)
+   map=provider==='yandex'?yandexMap(sdk,center(),showDetails):widget(center(),unavailable)
    $('#mapLoading')?.remove()
    $('#map').dataset.provider=provider
-   $('#provider').disabled=false
-   $('#mapCredit').textContent=provider==='street'?'OpenStreetMap':'Яндекс Карты'
-   $('.map-hint').textContent=provider==='widget'?'Добавьте места в маршрут, чтобы увидеть их на карте':'Перетащите карточку на карту или выберите место по метке'
+   $('#mapCredit').textContent='Яндекс Карты'
    renderMapMarkers()
    if(localPoints().length>1)map.fit(localPoints())
  }
- if(preferred==='street')return install('street')
- $('#mapCredit').textContent='Загружаем карту…'
+ if(!navigator.onLine)return unavailable()
+ $('#mapCredit').textContent='Загружаем Яндекс Карты…'
  try{
    if(!sdk){
      const res=await fetch('/api/config',{cache:'no-store'})
      if(!res.ok)throw Error()
      const cfg=await res.json()
-     if(!navigator.onLine)return install('street')
      if(!cfg.yandex_maps_api_key)return install('widget')
      sdk=await loadYandex(cfg.yandex_maps_api_key)
    }
@@ -188,16 +200,21 @@ async function initMap(preferred='yandex'){
  }catch{
    if(token!==loading)return
    recordIssue('Подключение Яндекс Карт')
-   install('street')
-   toast('Не удалось загрузить Яндекс Карты. Показываем другую карту')
+   if(!navigator.onLine)return unavailable()
+   try{install('widget')}catch{unavailable()}
  }
 }
+window.addEventListener('online',()=>{if(!map)initMap()})
 function renderMapMarkers(){
  if(!map)return
- map.update(places.filter(p=>p.city===city),localPoints(),path())
+ const selected=localPoints()
+ map.update(places.filter(p=>p.city===city),selected,path(),$('#mode').value,widgetRoute())
+ $('.map-hint').textContent=map.provider==='widget'?
+   (selected.length<2?'Добавьте места в маршрут, чтобы увидеть их на карте':widgetRoute()?'Маршрут построен в Яндекс Картах':'Нажмите «По дорогам», чтобы построить путь между точками'):
+   'Перетащите карточку на карту или выберите место по метке'
 }
 function changeCity(next){next=next.trim();if(next.length<2||next.length>100||next in Object.prototype)return;city=Object.keys(cities).find(x=>x.toLowerCase()===next.toLowerCase())||next;$('#searchInput').value='';filter='all';$$('.cat').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));cityList();updateTime();persist();renderMapMarkers();localStorage.setItem('tripflow-city',city);$('#mapCityTitle').textContent=city;renderResults();if(map&&cities[city]){map.setCenter(cities[city],11);if(localPoints().length>1)map.fit(localPoints())}partners(city);if(!cities[city])loadCityPlaces(city)}
-function exportRoute(){const data={createdAt:new Date().toISOString(),city,estimate:{mode:$("#mode").value,km:travel().km,minutes:travel().minutes,method:path()?"OSRM":"straight-line"},geojson:{type:"FeatureCollection",features:allPoints().map(p=>({type:"Feature",geometry:{type:"Point",coordinates:[p.lon,p.lat]},properties:{name:p.name,id:p.id}}))},items:route.map(id=>places.find(p=>p.id===id)).filter(Boolean),incompletePrice:route.some(id=>places.find(p=>p.id===id)?.price==null),total:route.reduce((s,id)=>s+(places.find(p=>p.id===id)?.price||0),0),notice:'Демонстрационные ориентировочные цены. Не являются подтверждением бронирования.'};if(travel().geometry)data.geojson.features.push({type:'Feature',properties:{city,source:'OSRM / OpenStreetMap'},geometry:travel().geometry});const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tripflow-route.json';a.click();URL.revokeObjectURL(url);toast('Маршрут экспортирован')}
+function exportRoute(){const data={createdAt:new Date().toISOString(),city,estimate:{mode:$("#mode").value,km:travel().km,minutes:travel().minutes,method:path()?"OSRM":"straight-line"},geojson:{type:"FeatureCollection",features:allPoints().map(p=>({type:"Feature",geometry:{type:"Point",coordinates:[p.lon,p.lat]},properties:{name:p.name,id:p.id}}))},items:route.map(id=>places.find(p=>p.id===id)).filter(Boolean),incompletePrice:route.some(id=>places.find(p=>p.id===id)?.price==null),total:route.reduce((s,id)=>s+(places.find(p=>p.id===id)?.price||0),0),notice:'Демонстрационные ориентировочные цены. Не являются подтверждением бронирования.'};if(travel().geometry)data.geojson.features.push({type:'Feature',properties:{city,source:'OSRM'},geometry:travel().geometry});const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tripflow-route.json';a.click();URL.revokeObjectURL(url);toast('Маршрут экспортирован')}
 function showPackage(){
  const items=allPoints()
  if(!items.length)return toast('Сначала выберите места для поездки')
@@ -213,9 +230,11 @@ async function init(){
 await restore();
 $('#mode').value=localStorage.getItem('tf-mode')==='car'?'car':'walk'
 $('#mode').onchange=()=>{localStorage.setItem('tf-mode',$('#mode').value);updateTime();renderMapMarkers()}
-$('#roads').onclick=$('#routeBtn').onclick=build
+$('#roads').onclick=$('#routeBtn').onclick=async()=>{
+ if(localPoints().length>1&&matchMedia('(max-width:680px)').matches)mobileTab('map')
+ await build()
+}
 $('#orders').onclick=()=>checkout()
-$('#provider').onclick=()=>initMap(map?.provider==='street'?'yandex':'street')
 // Для предусмотренной ТЗ выгрузки и технической диагностики см. docs/ADMIN_API.md.
 window.TripFlowTools = Object.freeze({downloadRoute:exportRoute,downloadDiagnostics:diagnostics})
 $('#collapse').onclick=()=>$('.map').classList.remove('expanded')

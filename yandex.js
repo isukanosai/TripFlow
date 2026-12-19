@@ -1,8 +1,6 @@
-// TripFlow keeps Leaflet and the Yandex JS API behind the same small interface.
-const coords=p=>[p.lat,p.lon]
+import {coords,lonlat} from './maps'
 const colors={hotel:'#4668f5',transport:'#097e6b',fun:'#d56923'}
 const clean=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
-const lonlat=p=>[p.lon,p.lat].join(',')
 
 export function loadYandex(key){
   return new Promise((resolve,reject)=>{
@@ -98,23 +96,33 @@ export function yandexMap(ym,center,open){
   return {provider:'yandex',setCenter,fit,update,destroy(){watch.disconnect();m.destroy()}}
 }
 
-// A guest using the published source without their own JS key can view the city in the embed.
-export function widget(center){
+// The embedded Yandex map keeps working when the JavaScript API is unavailable.
+export function widget(center,failed){
   const el=document.getElementById('mapCanvas')
   const frame=document.createElement('iframe')
   frame.title='Яндекс Карты'
   frame.className='ya-frame'
   frame.allowFullscreen=true
-  el.replaceChildren(frame)
-  let city=center,zoom=12,selected=[]
+  let city=center,zoom=12,selected=[],road=false,mode='walk',timer
+  const clear=()=>clearTimeout(timer)
+  frame.onload=clear
+  frame.onerror=()=>{clear();failed()}
   function paint(){
     const args=new URLSearchParams({ll:[city[1],city[0]].join(','),z:String(zoom),lang:'ru_RU'})
     if(selected.length){
-      args.set('pt',selected.slice(0,25).map((p,i)=>lonlat(p)+',pm2blm'+(i+1)).join('~'))
-      if(selected.length>1)args.set('pl',selected.slice(0,25).map(lonlat).join(','))
+      const ps=selected.slice(0,25)
+      if(road && ps.length>1){
+        args.set('rtext',ps.map(p=>coords(p).join(',')).join('~'))
+        args.set('rtt',mode==='car'?'auto':'pd')
+      }else args.set('pt',ps.map((p,i)=>lonlat(p)+',pm2blm'+(i+1)).join('~'))
     }
     const url='https://yandex.ru/map-widget/v1/?'+args
-    if(frame.src!==url)frame.src=url
+    if(frame.src!==url){
+      clear()
+      timer=setTimeout(()=>failed(),20000)
+      frame.src=url
+    }
+    if(!frame.isConnected)el.replaceChildren(frame)
   }
   function fit(items){
     if(!items.length)return
@@ -127,5 +135,6 @@ export function widget(center){
   }
   return {provider:'widget',
     setCenter(c,z){city=c;zoom=z;paint()},
-    update(items,points){selected=points;paint()},fit,destroy(){frame.remove()}}
+    update(items,points,line,travelMode,requested){selected=points;road=requested||Boolean(line?.length);mode=travelMode;paint()},
+    fit,destroy(){clear();frame.onload=null;frame.onerror=null;frame.remove()}}
 }

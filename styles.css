@@ -16,7 +16,7 @@
 .drop-zone.active{box-shadow:inset 0 0 0 4px #4668f5;background:#4668f51c}
 .dragging{background:white;padding:14px;color:#234;border-radius:12px;box-shadow:0 6px 24px #121e4930}
 .tf-pin span{display:grid;place-items:center;border:2px solid white;color:white;width:30px;height:30px;border-radius:100%;font-size:13px;font-weight:800;box-shadow:0 2px 6px #101a2b44}
-.leaflet-container{background-color:#e4edf1;background-image:linear-gradient(#cfdde3 1px,transparent 1px),linear-gradient(90deg,#cfdde3 1px,transparent 1px);background-size:50px 50px}
+
 .map-hint{font-size:12px;color:#455876}.route-chip{max-width:275px;min-width:160px}.route-chip button{flex-shrink:0}
 #tripStats{color:#384c67;font-size:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #tripStats select,.times input{border:1px solid #dfe4ee;background:white;border-radius:8px;padding:5px;color:#173451;font-size:13px}
@@ -55,7 +55,7 @@
 @media(max-width:390px){.brand>span+span{display:none}}
 
 /* TripFlow 4.1 — фотографии и карта */
-#provider{background:white;border:1px solid #e0e5f0;padding:7px 10px;color:#293d57;border-radius:10px;font-size:13px;font-weight:600;max-width:100px;height:34px}
+
 .map-tools{align-items:center}
 #mapCredit{font-size:11px;color:#61738e}
 #map[data-provider=widget] .map-legend{display:none}
@@ -64,7 +64,7 @@
 .map.expanded .map-legend{display:none}
 #map .map-legend{pointer-events:none}
 #map .map-canvas{background:#e8edf5}
-#map .leaflet-container{background-color:#e4edf1}
+
 .place-card{grid-template-columns:104px minmax(0,1fr);padding:8px;gap:12px;min-height:120px;align-items:stretch}
 .place-visual{height:100%;min-height:102px;isolation:isolate}
 .place-visual:after{display:none}
@@ -89,7 +89,7 @@
 #tray .route-chip{min-width:268px}.modal .route-chip{align-items:center}
 .map-tools{gap:7px}
 @media(max-width:1050px){.place-card{grid-template-columns:88px minmax(0,1fr);gap:10px}.place-info .place-name{font-size:13px}}
-@media(max-width:680px){.map-title strong{max-width:28vw}.map-title{min-width:0}.map-tools{gap:4px}#provider{max-width:87px;padding-inline:5px;font-size:12px}.map-title:before{display:none}.place-card{grid-template-columns:30% minmax(0,1fr)}.place-info .place-name{font-size:14px}#tray .route-chip{min-width:0}}
+@media(max-width:680px){.map-title strong{max-width:28vw}.map-title{min-width:0}.map-tools{gap:4px}.map-title:before{display:none}.place-card{grid-template-columns:30% minmax(0,1fr)}.place-info .place-name{font-size:14px}#tray .route-chip{min-width:0}}
 @media(max-width:370px){.map-title .map-pulse{display:none}.map-tools .map-tool{width:27px}.map-title strong{max-width:25vw}.mini-photo{width:32px;height:32px}}
 
 .tf-anchor{position:relative;width:0;height:0}
@@ -99,7 +99,7 @@
 @media(min-width:681px){#tray .route-chip{min-width:238px;flex:0 0 calc((100% - 18px) / 3);max-width:320px}}
 @media(max-width:680px){#tray .route-chip strong{overflow-wrap:anywhere}}
 
-#provider.map-tool {width:34px;padding:0;display:grid;place-items:center}
+
 #saveStatus {font-size:12px;color:#226754;align-self:center;margin-right:auto}
 #saveStatus:empty{display:none}
 #tray.empty-plan #tripStats,#tray.empty-plan .itinerary-actions,#tray.empty-plan .trip-total,#schedule[hidden]{display:none}
@@ -107,3 +107,8 @@
 .itinerary-actions{align-items:center}
 @media(max-width:900px){#saveStatus{flex-basis:100%}}
 @media(max-width:680px){#saveStatus{text-align:center}.itinerary-actions{justify-content:space-between}.itinerary-actions #bookBtn{flex-grow:1}}
+
+.tf-map-retry{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:12px;padding:24px;color:var(--ink);background:#f4f6fa;text-align:center}
+.tf-map-retry p{max-width:380px;margin:0;line-height:1.55}
+.modal-root{z-index:1020}.toast{z-index:1100}
+@media(max-width:680px){body:has(#modalRoot:not(:empty)) .mobile-nav{visibility:hidden}.modal{max-height:calc(100dvh - 26px);overflow:auto;overscroll-behavior:contain;padding-bottom:max(22px,env(safe-area-inset-bottom))}}
