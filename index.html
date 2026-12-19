@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101a2b" />
+  <meta name="description" content="TripFlow — интерактивный планировщик путешествий по России" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234668f5'/%3E%3Cpath fill='white' d='M16 3 19 13 29 16 19 19 16 29 13 19 3 16 13 13Z'/%3E%3C/svg%3E"/><title>TripFlow — планировщик путешествий</title>
+  <link rel="stylesheet" href="app.css" /><link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TripFlow — главная"><span class="brand-mark">✦</span><span>trip<span class="brand-accent">flow</span></span></a>
+    <div class="top-location"><span class="pin-dot"></span><label for="citySelect">Путешествие по России</label><select id="citySelect" aria-label="Выберите город"></select><input id="citySearch" aria-label="Другой город" placeholder="Другой город ↵" title="Введите любой город и нажмите Enter" /></div>
+    <div class="top-actions"><button class="icon-btn" id="accessBtn" aria-label="Настройки доступности" title="Доступность">◉</button><button class="icon-btn" id="savedBtn" aria-label="Избранное" title="Избранное">♡ <span id="savedCount">0</span></button><button class="profile-btn" id="orders">Мои брони</button><button class="profile-btn" id="helpBtn">Помощь</button></div>
+  </header>
+  <main id="main" class="app-shell">
+    <aside class="sidebar" aria-label="Каталог объектов">
+      <div class="sidebar-heading"><div><p class="eyebrow">ВАШЕ ПУТЕШЕСТВИЕ</p><h1>Откройте<br/>свою Россию</h1></div><span class="sparkle">✧</span></div>
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Отель, музей, вокзал…" aria-label="Поиск мест"/><kbd>Ctrl K</kbd></div>
+      <div class="category-row" role="group" aria-label="Категории объектов">
+        <button class="cat active" data-filter="all">Все</button><button class="cat" data-filter="hotel">Отели</button><button class="cat" data-filter="transport">Транспорт</button><button class="cat" data-filter="fun">Досуг</button>
+      </div>
+      <div class="filter-line"><span id="resultsLabel">Популярное рядом</span><button id="filterBtn" class="text-btn">Фильтры <span>☷</span></button></div>
+      <div id="filterPanel" class="filter-panel hidden"><label><input type="checkbox" id="accessibleOnly"> Доступная среда</label><label><input type="checkbox" id="budgetOnly"> До 5 000 ₽</label><label>Сортировка <select id="sortSelect"><option value="popular">Популярные</option><option value="price">Сначала дешевле</option><option value="rating">По рейтингу</option></select></label></div>
+      <div id="results" class="results" aria-live="polite"></div>
+      <div class="sidebar-foot"><span class="live-dot"></span> <button id="discover" class="text-btn">Найти ещё места</button><button id="newCity" class="text-btn">Другой город</button> <button id="swipeModeBtn" class="text-btn">Режим подбора ↗</button></div>
+    </aside>
+    <section class="workspace" aria-label="Карта и маршрут">
+      <div class="map-toolbar"><div class="map-title"><span class="map-pulse"></span><div><strong id="mapCityTitle">Москва</strong><small id="mapCredit">Загружаем карту…</small></div></div><div class="map-tools"><button type="button" class="map-tool" id="provider" aria-label="Сменить карту" title="Сменить карту"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></button><button id="locateBtn" class="map-tool" title="Показать город">◎</button><button id="routeBtn" class="map-tool" title="Построить маршрут">⌁</button><button id="mapExpandBtn" class="map-tool" title="Развернуть карту">⛶</button></div></div>
+      <div id="map" class="map"><div id="mapCanvas" class="map-canvas" aria-label="Интерактивная карта"></div><button id="collapse" aria-label="Свернуть карту">×</button><div class="map-loading" id="mapLoading"><div class="map-loading-icon">✦</div><strong>Яндекс Карты</strong><span>Загружаем улицы и метки…</span></div><div class="map-legend"><span><i class="legend-dot hotel-dot"></i> Отели</span><span><i class="legend-dot transport-dot"></i> Транспорт</span><span><i class="legend-dot fun-dot"></i> Досуг</span></div></div>
+      <div class="map-hint"><span>✥</span> Выберите места для поездки</div>
+      <section id="tray" class="itinerary" aria-label="Ваш маршрут"><div class="itinerary-head"><div><p class="eyebrow">ВАШ ПЛАН</p><h2>Маршрут поездки <span id="routeItemsCount">(0)</span></h2></div><div class="trip-total"><small>1 гость · 1 ночь</small><strong id="totalPrice">0 ₽</strong></div></div><div id="routeItems" class="route-items"><div class="empty-route"><span>＋</span><div><strong>Маршрут пока пуст</strong><small>Добавляйте отели, билеты и впечатления из каталога</small></div></div></div><div id="tripStats"><select aria-label="Способ передвижения" id="mode"><option value="walk">Пешком</option><option value="car">На машине</option></select><span id="duration"></span><button class="text-btn" id="roads" title="Проложить путь по улицам города">По дорогам</button><button class="text-btn" id="schedule">Проверить время</button></div><div class="itinerary-actions"><span id="saveStatus" role="status"></span><button id="clearRouteBtn" class="btn-quiet">Очистить</button><button id="bookBtn" class="btn-primary">К бронированию <span>→</span></button></div></section>
+    </section>
+  </main>
+  <nav class="mobile-nav" aria-label="Навигация"><button class="mobile-tab active" data-tab="catalog">▦<span>Каталог</span></button><button class="mobile-tab" data-tab="map">⌖<span>Карта</span></button><button class="mobile-tab" data-tab="route">⌁<span>Маршрут</span><b id="mobileRouteCount">0</b></button></nav>
+  <div id="modalRoot" class="modal-root" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,560 @@
+{
+  "h1": {
+    "file": "h1",
+    "title": "Отель Four Seasons Москва",
+    "example": false,
+    "author": "Florstein (Telegram:WikiPhoto.Space)",
+    "source": "https://commons.wikimedia.org/wiki/File:Moskva_Hotel_in_MSK_%28img1%29.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "h2": {
+    "file": "h2",
+    "title": "Radisson Collection Hotel",
+    "example": false,
+    "author": "Bilbi (Pavel Leman 20:44, 8 июля 2008 (UTC))",
+    "source": "https://commons.wikimedia.org/wiki/File:Ukraina_hotel.JPG",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "h3": {
+    "file": "h3",
+    "title": "Гостиничный комплекс «Измайлово»",
+    "example": false,
+    "author": "Tess Mattew",
+    "source": "https://commons.wikimedia.org/wiki/File:2025.11.15_Hotel_Izmailovo_Moscow_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "h4": {
+    "file": "h4",
+    "title": "Пример интерьера",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "t1": {
+    "file": "t1",
+    "title": "Поезд «Аэроэкспресс»",
+    "example": false,
+    "author": "Xenotron",
+    "source": "https://commons.wikimedia.org/wiki/File:ESh2-024%2C_Vnukovo_airport_station.jpg",
+    "license": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "t2": {
+    "file": "t2",
+    "title": "Поезд Сапсан · Москва—СПб",
+    "example": false,
+    "author": "Sergey Korovkin 84",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%92%D0%A12-02.JPG",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "t3": {
+    "file": "t3",
+    "title": "Авиабилеты из Внуково",
+    "example": false,
+    "author": "mos.ru",
+    "source": "https://commons.wikimedia.org/wiki/File:Vnukovo_International_Airport_2019.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "f1": {
+    "file": "f1",
+    "title": "Третьяковская галерея",
+    "example": false,
+    "author": "A.Savin",
+    "source": "https://commons.wikimedia.org/wiki/File:Moscow_05-2012_TretyakovGallery.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "f2": {
+    "file": "f2",
+    "title": "Парк Зарядье",
+    "example": false,
+    "author": "mos.ru",
+    "source": "https://commons.wikimedia.org/wiki/File:Zaryadye25.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "f3": {
+    "file": "f3",
+    "title": "Большой театр · экскурсия",
+    "example": false,
+    "author": "DmitriyGuryanov",
+    "source": "https://commons.wikimedia.org/wiki/File:Moscow-Bolshoi-Theare-1.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "f4": {
+    "file": "f4",
+    "title": "Музей космонавтики",
+    "example": false,
+    "author": "Don-vip",
+    "source": "https://commons.wikimedia.org/wiki/File:2019-07-27-3300-Moscow-Monument_to_the_Conquerors_of_Space.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "h5": {
+    "file": "h5",
+    "title": "Отель Астория",
+    "example": false,
+    "author": "Florstein (Telegram:WikiPhoto.Space)",
+    "source": "https://commons.wikimedia.org/wiki/File:Astoria_Hotel_SPB.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "h6": {
+    "file": "h6",
+    "title": "Park Inn by Radisson Прибалтийская",
+    "example": false,
+    "author": "Northen51",
+    "source": "https://commons.wikimedia.org/wiki/File:Priba_front_foto.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "t4": {
+    "file": "t4",
+    "title": "Московский вокзал, Санкт-Петербург",
+    "example": false,
+    "author": "Красный",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C_%D0%9C%D0%BE%D1%81%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "f5": {
+    "file": "f5",
+    "title": "Зимний дворец",
+    "example": false,
+    "author": "Ivan Smelov",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9_%D0%B4%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D0%BE%D1%81%D0%B5%D0%BD%D1%8C%D1%8E.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "f6": {
+    "file": "f6",
+    "title": "Петергоф",
+    "example": false,
+    "author": "Florstein (Telegram:WikiPhoto.Space)",
+    "source": "https://commons.wikimedia.org/wiki/File:Grand_Cascade_in_Peterhof_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "h7": {
+    "file": "h7",
+    "title": "Пример интерьера",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "h8": {
+    "file": "h8",
+    "title": "DoubleTree by Hilton Казань",
+    "example": false,
+    "author": "Pioneer Group",
+    "source": "https://commons.wikimedia.org/wiki/File:DoubleTree_by_Hilton_(%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C,_%D0%A7%D0%B5%D1%80%D0%BD%D1%8B%D1%88%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE,_21).jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "f7": {
+    "file": "f7",
+    "title": "Казанский Кремль",
+    "example": false,
+    "author": "Айрат Хайруллин",
+    "source": "https://commons.wikimedia.org/wiki/File:Kazan_Kremlin_-_panoramio_%286%29.jpg",
+    "license": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "f8": {
+    "file": "f8",
+    "title": "Центр семьи Казан",
+    "example": false,
+    "author": "Vyacheslav Bukharov",
+    "source": "https://commons.wikimedia.org/wiki/File:Family_Center_in_Kazan_(April_2025)_-0_1.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "t5": {
+    "file": "t5",
+    "title": "Международный аэропорт Казань",
+    "example": false,
+    "author": "Clever Life",
+    "source": "https://commons.wikimedia.org/wiki/File:Kazan_International_Airport_Terminal_1A.JPG",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "h9": {
+    "file": "h9",
+    "title": "Radisson Blu Resort & Congress Centre",
+    "example": false,
+    "author": "Stefan Krasowski",
+    "source": "https://commons.wikimedia.org/wiki/File:Radisson_Blu_hotel_in_Sochi,_Russia.jpg",
+    "license": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0"
+  },
+  "h10": {
+    "file": "h10",
+    "title": "Пример интерьера",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "f9": {
+    "file": "f9",
+    "title": "Дендрарий",
+    "example": false,
+    "author": "Ori~",
+    "source": "https://commons.wikimedia.org/wiki/File:Dendrarium_Sochi_Mauritanian_arbour.jpg",
+    "license": "Public domain",
+    "url": ""
+  },
+  "f10": {
+    "file": "f10",
+    "title": "Олимпийский парк",
+    "example": false,
+    "author": "Arne Müseler / arne-mueseler.com",
+    "source": "https://commons.wikimedia.org/wiki/File:Sochi_adler_aerial_view_2018_14.jpg",
+    "license": "CC BY-SA 3.0 de",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+  },
+  "t6": {
+    "file": "t6",
+    "title": "Электропоезд «Ласточка»",
+    "example": false,
+    "author": "Avilov A. // Mos.ru",
+    "source": "https://commons.wikimedia.org/wiki/File:ES2G-050.jpg",
+    "license": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0"
+  },
+  "h11": {
+    "file": "h11",
+    "title": "Пример интерьера",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "f11": {
+    "file": "f11",
+    "title": "Нижегородский Кремль",
+    "example": false,
+    "author": "WildPea",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%9D%D0%B8%D0%B6%D0%B5%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D1%80%D0%B5%D0%BC%D0%BB%D1%8C_%D1%81_%D0%B2%D1%8B%D1%81%D0%BE%D1%82%D1%8B_cropped.jpg",
+    "license": "CC0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  "t7": {
+    "file": "t7",
+    "title": "Канатная дорога через Волгу",
+    "example": false,
+    "author": "A.Savin",
+    "source": "https://commons.wikimedia.org/wiki/File:NN-Bor_Volga_Cableway_08-2016_img10.jpg",
+    "license": "FAL",
+    "url": "https://artlibre.org/licence/lal/en"
+  },
+  "h12": {
+    "file": "h12",
+    "title": "Пример интерьера",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1568495248636-6432b97bd949?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "f12": {
+    "file": "f12",
+    "title": "Ельцин Центр",
+    "example": false,
+    "author": "Владислав Фальшивомонетчик",
+    "source": "https://commons.wikimedia.org/wiki/File:Yeltsin_Center-Yekaterinburg.jpg",
+    "license": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "h13": {
+    "file": "h13",
+    "title": "Пример интерьера",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "f13": {
+    "file": "f13",
+    "title": "Музей Мирового океана",
+    "example": false,
+    "author": "VladislavChirkov",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%AD%D0%BA%D1%81%D0%BF%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D1%8F_%D0%9C%D1%83%D0%B7%D0%B5%D1%8F_%D0%9C%D0%B8%D1%80%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE_%D0%BE%D0%BA%D0%B5%D0%B0%D0%BD%D0%B0_%D0%BD%D0%B0_%D0%BD%D0%B0%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%BD%D0%BE%D0%B9_%D1%80%D0%B5%D0%BA%D0%B8_%D0%9F%D1%80%D0%B5%D0%B3%D0%BE%D0%BB%D1%8F_%D0%B2_%D0%9A%D0%B0%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%D1%80%D0%B0%D0%B4%D0%B5.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "h14": {
+    "file": "h14",
+    "title": "Пример интерьера",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "f14": {
+    "file": "f14",
+    "title": "Новосибирский театр оперы и балета",
+    "example": false,
+    "author": "Vadim Indeikin",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BB%D0%BE%D0%BD%D0%B0%D0%B4%D0%B0._%D0%93%D0%BE%D1%81%D1%83%D0%B4%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B0%D0%BA%D0%B0%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%82%D0%B5%D0%B0%D1%82%D1%80_%D0%BE%D0%BF%D0%B5%D1%80%D1%8B_%D0%B8_%D0%B1%D0%B0%D0%BB%D0%B5%D1%82%D0%B0._%D0%9D%D0%BE%D0%B2%D0%BE%D1%81%D0%B8%D0%B1%D0%B8%D1%80%D1%81%D0%BA._%D0%9D%D0%BE%D1%8F%D0%B1%D1%80%D1%8C_2015_-_panoramio.jpg",
+    "license": "CC BY-SA 3.0",
+    "url": "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  "h15": {
+    "file": "h15",
+    "title": "Пример интерьера",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "f15": {
+    "file": "f15",
+    "title": "Русский мост и набережная",
+    "example": false,
+    "author": "Vyacheslav Bukharov",
+    "source": "https://commons.wikimedia.org/wiki/File:Russky_Bridge_%28October_2024%29-0_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "h16": {
+    "file": "h16",
+    "title": "Пример интерьера",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "f16": {
+    "file": "f16",
+    "title": "Ярославский музей-заповедник",
+    "example": false,
+    "author": "Николай Васильевич Белавин",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%BD%D1%81%D0%B0%D0%BC%D0%B1%D0%BB%D1%8C_%D0%A1%D0%BF%D0%B0%D1%81%D0%BE-%D0%9F%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8F%2C_%D0%B2%D0%B8%D0%B4_%D1%81%D0%BE_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%8B_%D0%9A%D0%BE%D1%80%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "h17": {
+    "file": "h17",
+    "title": "Пример интерьера",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1559508551-44bff1de756b?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "f17": {
+    "file": "f17",
+    "title": "Самарская набережная",
+    "example": false,
+    "author": "Konstantin ak63",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D1%82%D0%BE%D1%80%D0%B0%D1%8F_%D0%BE%D1%87%D0%B5%D1%80%D0%B5%D0%B4%D1%8C_%D0%BD%D0%B0%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%BD%D0%BE%D0%B9.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "h18": {
+    "file": "h18",
+    "title": "Пример интерьера",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "f18": {
+    "file": "f18",
+    "title": "Набережная Онежского озера",
+    "example": false,
+    "author": "Михаил Семёнов",
+    "source": "https://commons.wikimedia.org/wiki/File:Embankment_Onezhskaya_%282%29.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "h19": {
+    "file": "h19",
+    "title": "Пример интерьера",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "f19": {
+    "file": "f19",
+    "title": "Дом Волконского",
+    "example": false,
+    "author": "Fanzuga",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA._%D0%94%D0%BE%D0%BC_%D0%92%D0%BE%D0%BB%D0%BA%D0%BE%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE.JPG",
+    "license": "Public domain",
+    "url": ""
+  },
+  "f20": {
+    "file": "f20",
+    "title": "Новгородский детинец",
+    "example": false,
+    "author": "SadPetzl",
+    "source": "https://commons.wikimedia.org/wiki/File:Velikiy_Novgorod_Detinets_aerial_3.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "h20": {
+    "file": "h20",
+    "title": "Иллюстрация отеля",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1517840901100-8179e982acb7?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "t8": {
+    "file": "t8",
+    "title": "Прибытие на вокзал · Екатеринбург",
+    "example": false,
+    "author": "A.Savin",
+    "source": "https://commons.wikimedia.org/wiki/File:E-burg_asv2019-05_img03_Ekb-Pass_station.jpg",
+    "license": "FAL",
+    "url": "https://artlibre.org/licence/lal/en"
+  },
+  "t9": {
+    "file": "t9",
+    "title": "Прибытие на вокзал · Калининград",
+    "example": false,
+    "author": "A.Savin",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaliningrad_05-2017_img11_South_railway_station.jpg",
+    "license": "FAL",
+    "url": "https://artlibre.org/licence/lal/en"
+  },
+  "t10": {
+    "file": "t10",
+    "title": "Прибытие на вокзал · Новосибирск",
+    "example": false,
+    "author": "A.Savin",
+    "source": "https://commons.wikimedia.org/wiki/File:Novosibirsk_Glavny_Station_07-2016_img3.jpg",
+    "license": "FAL",
+    "url": "https://artlibre.org/licence/lal/en"
+  },
+  "t11": {
+    "file": "t11",
+    "title": "Прибытие на вокзал · Владивосток",
+    "example": false,
+    "author": "Vyacheslav Bukharov",
+    "source": "https://commons.wikimedia.org/wiki/File:Exteriors_of_the_Vladivostok_railway_station_%28October_2024%29-0_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "t12": {
+    "file": "t12",
+    "title": "Прибытие на вокзал · Ярославль",
+    "example": false,
+    "author": "Алексей Петров",
+    "source": "https://commons.wikimedia.org/wiki/File:Leninskiy_rayon%2C_Yaroslavl%27%2C_Yaroslavskaya_oblast%27%2C_Russia_-_panoramio_%2856%29.jpg",
+    "license": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0"
+  },
+  "t13": {
+    "file": "t13",
+    "title": "Прибытие на вокзал · Самара",
+    "example": false,
+    "author": "Vyacheslav Bukharov",
+    "source": "https://commons.wikimedia.org/wiki/File:Samara_Railway_station_%28April_2026%29_-_0_2.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "t14": {
+    "file": "t14",
+    "title": "Прибытие на вокзал · Петрозаводск",
+    "example": false,
+    "author": "A.Savin",
+    "source": "https://commons.wikimedia.org/wiki/File:Petrozavodsk_06-2017_img37_Railway_station.jpg",
+    "license": "FAL",
+    "url": "https://artlibre.org/licence/lal/en"
+  },
+  "t15": {
+    "file": "t15",
+    "title": "Прибытие на вокзал · Иркутск",
+    "example": false,
+    "author": "Алексей Задонский",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB._%D0%98%D1%80%D0%BA%D1%83%D1%82%D1%81%D0%BA.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "t16": {
+    "file": "t16",
+    "title": "Прибытие на вокзал · Великий Новгород",
+    "example": false,
+    "author": "Красный",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D1%8F_%D0%92%D0%B5%D0%BB%D0%B8%D0%BA%D0%B8%D0%B9_%D0%9D%D0%BE%D0%B2%D0%B3%D0%BE%D1%80%D0%BE%D0%B4_%D1%81%D0%B2%D0%B5%D1%80%D1%85%D1%83.jpg",
+    "license": "CC BY-SA 4.0",
+    "url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  "city": {
+    "file": "s29",
+    "title": "Архитектура",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "flight": {
+    "file": "s22",
+    "title": "Перелёт",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "drive": {
+    "file": "s23",
+    "title": "Поездка на машине",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "generic": {
+    "file": "s28",
+    "title": "Дорога",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "hotel": {
+    "file": "h10",
+    "title": "Иллюстрация отеля",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  },
+  "bus": {
+    "file": "s24",
+    "title": "Автобус",
+    "example": true,
+    "author": "Unsplash",
+    "source": "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800&q=80",
+    "license": "Unsplash",
+    "url": "https://unsplash.com/license"
+  }
+}
